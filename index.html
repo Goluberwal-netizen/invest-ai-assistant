@@ -1,0 +1,118 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVEST AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#e8edf7;font-family:Arial,sans-serif}
+header{padding:20px;background:#121a2d;border-bottom:1px solid #27344d}
+h1{margin:0;color:#55d6a0}
+header p{color:#aab6cc}
+main{padding:16px;max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{background:#151f33;padding:16px;border:1px solid #293852;border-radius:12px;margin-bottom:12px}
+.muted{color:#9eabc1;font-size:13px}
+.value{font-size:23px;font-weight:bold;margin-top:8px}
+.green{color:#55d6a0}
+.red{color:#ff7777}
+button,select,input{padding:11px;border-radius:8px;border:1px solid #34435d;background:#202c42;color:white;margin:4px 0}
+button{background:#167b61;cursor:pointer}
+button:active{opacity:.7}
+input{width:100%}
+canvas{width:100%;height:210px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:10px;border-bottom:1px solid #293852}
+footer{padding:25px;text-align:center;color:#8290a8}
+</style>
+</head>
+<body>
+<header>
+<h1>INVEST AI</h1>
+<p>AI Investment Research & Paper Trading Assistant</p>
+<button onclick="toggleLanguage()">English / हिन्दी</button>
+</header>
+<main>
+<h2 id="welcome">Market Dashboard</h2>
+<div class="grid">
+<div class="card"><div class="muted">Bitcoin (DEMO)</div><div class="value">$67,450</div><div class="green">Demo data</div></div>
+<div class="card"><div class="muted">Indian Market</div><div class="value">NIFTY 50</div><div class="green">Demo dashboard</div></div>
+<div class="card"><div class="muted">US Market</div><div class="value">S&P 500</div><div class="green">Demo dashboard</div></div>
+<div class="card"><div class="muted">Paper Balance</div><div class="value" id="balance">₹100,000</div><div class="green">Virtual money</div></div>
+</div>
+
+<div class="card">
+<h3>Price Chart (Illustrative)</h3>
+<canvas id="chart"></canvas>
+</div>
+
+<div class="card">
+<h3>Paper Trading Simulator</h3>
+<label>Asset</label>
+<select id="asset">
+<option>BTC</option><option>ETH</option>
+<option>NIFTY 50</option><option>RIVN</option>
+</select>
+<label>Virtual trade amount (₹)</label>
+<input id="amount" type="number" value="1000" min="1">
+<button onclick="trade('BUY')">Paper Buy</button>
+<button onclick="trade('SELL')">Paper Sell</button>
+<p id="message" class="muted">No real orders are placed.</p>
+</div>
+
+<div class="card">
+<h3>Portfolio</h3>
+<table><thead><tr><th>Asset</th><th>Action</th><th>Amount</th></tr></thead>
+<tbody id="portfolio"><tr><td colspan="3">No trades yet</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h3>AI Research Assistant</h3>
+<p class="muted">Initial version: research interface only. No live AI or market feed is connected.</p>
+<input id="question" placeholder="Ask about a stock or crypto...">
+<button onclick="askAI()">Submit question</button>
+<p id="answer"></p>
+</div>
+</main>
+<footer>INVEST AI • Prototype v1 • Educational use only</footer>
+<script>
+let balance=100000;
+let trades=[];
+function trade(action){
+ const amount=Number(document.getElementById('amount').value);
+ const asset=document.getElementById('asset').value;
+ if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid amount');return}
+ if(action==='BUY'&&amount>balance){alert('Insufficient virtual balance');return}
+ if(action==='BUY')balance-=amount;else balance+=amount;
+ trades.push({asset,action,amount});
+ document.getElementById('balance').textContent='₹'+balance.toLocaleString('en-IN');
+ document.getElementById('portfolio').innerHTML=trades.map(t=>`<tr><td>${t.asset}</td><td>${t.action}</td><td>₹${t.amount.toLocaleString('en-IN')}</td></tr>`).join('');
+ document.getElementById('message').textContent=action+' simulated for '+asset+'. No real order placed.';
+}
+function askAI(){
+ let q=document.getElementById('question').value.trim();
+ document.getElementById('answer').textContent=q?'AI connection is not set up yet. Your question: '+q:'Please enter a question.';
+}
+function toggleLanguage(){
+ const h=document.getElementById('welcome');
+ h.textContent=h.textContent==='Market Dashboard'?'मार्केट डैशबोर्ड':'Market Dashboard';
+}
+const c=document.getElementById('chart');
+const ctx=c.getContext('2d');
+function drawChart(){
+ c.width=c.clientWidth*devicePixelRatio;
+ c.height=210*devicePixelRatio;
+ ctx.scale(devicePixelRatio,devicePixelRatio);
+ ctx.strokeStyle='#55d6a0';ctx.lineWidth=2;ctx.beginPath();
+ let values=[125,132,128,140,136,151,146,160,155,174,169,185];
+ values.forEach((v,i)=>{let x=i*(c.clientWidth/11),y=195-v; i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+ ctx.stroke();
+}
+drawChart();
+window.addEventListener('resize',drawChart);
+</script>
+</body>
+</html>
