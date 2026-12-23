@@ -1,118 +1,268 @@
-index.html
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INVEST AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INVEST AI V2</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1020;color:#e8edf7;font-family:Arial,sans-serif}
-header{padding:20px;background:#121a2d;border-bottom:1px solid #27344d}
-h1{margin:0;color:#55d6a0}
-header p{color:#aab6cc}
-main{padding:16px;max-width:1100px;margin:auto}
+header{background:#121b30;padding:18px;border-bottom:1px solid #293852}
+h1{color:#55d6a0;margin:0;font-size:26px}
+header p,.muted{color:#9eabc1;font-size:13px}
+main{max-width:1100px;margin:auto;padding:14px}
+h2{font-size:20px}
+h3{font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:#151f33;padding:16px;border:1px solid #293852;border-radius:12px;margin-bottom:12px}
-.muted{color:#9eabc1;font-size:13px}
-.value{font-size:23px;font-weight:bold;margin-top:8px}
+.card{background:#151f33;border:1px solid #293852;border-radius:13px;padding:15px;margin-bottom:13px}
+.value{font-size:22px;font-weight:bold;margin:8px 0}
 .green{color:#55d6a0}
 .red{color:#ff7777}
-button,select,input{padding:11px;border-radius:8px;border:1px solid #34435d;background:#202c42;color:white;margin:4px 0}
-button{background:#167b61;cursor:pointer}
-button:active{opacity:.7}
+button,select,input{background:#202c42;color:white;border:1px solid #40516d;border-radius:8px;padding:11px;margin:4px 2px;font-size:14px}
+button{background:#137b60;border:0;font-weight:bold}
+button.secondary{background:#34445e}
 input{width:100%}
-canvas{width:100%;height:210px}
-table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:10px;border-bottom:1px solid #293852}
-footer{padding:25px;text-align:center;color:#8290a8}
+select{max-width:100%}
+canvas{width:100%;height:200px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:10px 5px;text-align:left;border-bottom:1px solid #293852}
+.tabs{display:flex;gap:7px;overflow-x:auto;margin:12px 0}
+.tabs button{white-space:nowrap}
+section{scroll-margin-top:10px}
+footer{text-align:center;padding:20px;color:#8491a8;font-size:12px}
+.notice{background:#302a19;color:#f3d58a;padding:12px;border-radius:9px;font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<h1>INVEST AI</h1>
-<p>AI Investment Research & Paper Trading Assistant</p>
-<button onclick="toggleLanguage()">English / हिन्दी</button>
+<h1>INVEST AI <span style="font-size:13px">V2</span></h1>
+<p>Investment Research & Paper Trading Assistant</p>
+<button class="secondary" onclick="language()">English / हिन्दी</button>
 </header>
+
 <main>
-<h2 id="welcome">Market Dashboard</h2>
-<div class="grid">
-<div class="card"><div class="muted">Bitcoin (DEMO)</div><div class="value">$67,450</div><div class="green">Demo data</div></div>
-<div class="card"><div class="muted">Indian Market</div><div class="value">NIFTY 50</div><div class="green">Demo dashboard</div></div>
-<div class="card"><div class="muted">US Market</div><div class="value">S&P 500</div><div class="green">Demo dashboard</div></div>
-<div class="card"><div class="muted">Paper Balance</div><div class="value" id="balance">₹100,000</div><div class="green">Virtual money</div></div>
+<div class="tabs">
+<button onclick="go('dashboard')">Dashboard</button>
+<button onclick="go('markets')">Markets</button>
+<button onclick="go('analysis')">Analysis</button>
+<button onclick="go('trading')">Paper Trading</button>
+<button onclick="go('portfolio')">Portfolio</button>
+<button onclick="go('research')">AI Research</button>
 </div>
 
+<section id="dashboard">
+<h2 id="welcome">Investment Dashboard</h2>
+<div class="notice">Demo mode: prices and chart values below are illustrative, not live market data. No real trades are placed.</div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><div class="muted">Bitcoin · BTC</div><div class="value">$67,450</div><div class="green">DEMO DATA</div></div>
+<div class="card"><div class="muted">Ethereum · ETH</div><div class="value">$3,450</div><div class="green">DEMO DATA</div></div>
+<div class="card"><div class="muted">NIFTY 50</div><div class="value">24,500</div><div class="green">DEMO DATA</div></div>
+<div class="card"><div class="muted">S&P 500</div><div class="value">6,000</div><div class="green">DEMO DATA</div></div>
+</div>
 <div class="card">
-<h3>Price Chart (Illustrative)</h3>
+<h3>Virtual Account Balance</h3>
+<div class="value green" id="balance">₹100,000</div>
+<div class="muted">Paper trading funds only</div>
+</div>
+</section>
+
+<section id="markets">
+<h2>Market Watchlist</h2>
+<div class="card">
+<table>
+<thead><tr><th>Asset</th><th>Market</th><th>Demo price</th></tr></thead>
+<tbody>
+<tr><td>BTC</td><td>Crypto</td><td>$67,450</td></tr>
+<tr><td>ETH</td><td>Crypto</td><td>$3,450</td></tr>
+<tr><td>NIFTY 50</td><td>India</td><td>24,500</td></tr>
+<tr><td>RELIANCE</td><td>India</td><td>1,450</td></tr>
+<tr><td>S&P 500</td><td>USA</td><td>6,000</td></tr>
+<tr><td>RIVN</td><td>USA</td><td>14.50</td></tr>
+</tbody>
+</table>
+<p class="muted">Illustrative reference values only. Currency varies by market.</p>
+</div>
+</section>
+
+<section id="analysis">
+<h2>Technical Analysis</h2>
+<div class="card">
+<label>Select asset</label><br>
+<select id="chartAsset" onchange="drawChart()">
+<option>BTC</option><option>ETH</option><option>NIFTY 50</option>
+<option>RELIANCE</option><option>S&P 500</option><option>RIVN</option>
+</select>
+<h3>Illustrative price chart</h3>
 <canvas id="chart"></canvas>
+<div class="grid">
+<div><span class="muted">RSI (demo)</span><div class="value">54</div></div>
+<div><span class="muted">MACD (demo)</span><div class="value">Positive</div></div>
+<div><span class="muted">Trend (demo)</span><div class="value green">Neutral</div></div>
 </div>
+<p class="muted">These are sample indicator readings, not calculated from live market data.</p>
+</div>
+</section>
 
+<section id="trading">
+<h2>Paper Trading Simulator</h2>
 <div class="card">
-<h3>Paper Trading Simulator</h3>
+<p class="muted">Practice buying and selling with virtual funds.</p>
 <label>Asset</label>
 <select id="asset">
-<option>BTC</option><option>ETH</option>
-<option>NIFTY 50</option><option>RIVN</option>
+<option value="BTC">BTC</option>
+<option value="ETH">ETH</option>
+<option value="NIFTY 50">NIFTY 50</option>
+<option value="RELIANCE">RELIANCE</option>
+<option value="S&P 500">S&P 500</option>
+<option value="RIVN">RIVN</option>
 </select>
-<label>Virtual trade amount (₹)</label>
-<input id="amount" type="number" value="1000" min="1">
+<label>Quantity</label>
+<input id="quantity" type="number" min="0.000001" step="any" value="1">
+<p class="muted" id="tradePrice">Demo price: $67,450</p>
 <button onclick="trade('BUY')">Paper Buy</button>
-<button onclick="trade('SELL')">Paper Sell</button>
-<p id="message" class="muted">No real orders are placed.</p>
+<button class="secondary" onclick="trade('SELL')">Paper Sell</button>
+<p id="message" class="muted">No trades yet.</p>
 </div>
+</section>
 
-<div class="card">
-<h3>Portfolio</h3>
-<table><thead><tr><th>Asset</th><th>Action</th><th>Amount</th></tr></thead>
-<tbody id="portfolio"><tr><td colspan="3">No trades yet</td></tr></tbody></table>
+<section id="portfolio">
+<h2>Portfolio Manager</h2>
+<div class="grid">
+<div class="card"><div class="muted">Holdings</div><div class="value" id="holdingCount">0</div></div>
+<div class="card"><div class="muted">Invested value</div><div class="value" id="invested">₹0</div></div>
+<div class="card"><div class="muted">Available cash</div><div class="value" id="cash">₹100,000</div></div>
 </div>
-
 <div class="card">
-<h3>AI Research Assistant</h3>
-<p class="muted">Initial version: research interface only. No live AI or market feed is connected.</p>
-<input id="question" placeholder="Ask about a stock or crypto...">
+<h3>Your holdings</h3>
+<table>
+<thead><tr><th>Asset</th><th>Quantity</th><th>Avg cost</th></tr></thead>
+<tbody id="holdings"><tr><td colspan="3">No holdings yet</td></tr></tbody>
+</table>
+</div>
+<div class="card">
+<h3>Transaction history</h3>
+<table>
+<thead><tr><th>Asset</th><th>Action</th><th>Value</th></tr></thead>
+<tbody id="history"><tr><td colspan="3">No transactions yet</td></tr></tbody>
+</table>
+<button class="secondary" onclick="resetAccount()">Reset demo account</button>
+</div>
+</section>
+
+<section id="research">
+<h2>AI Research Assistant</h2>
+<div class="card">
+<p class="muted">Research workspace. A real AI model and live market feeds are not connected yet.</p>
+<input id="question" placeholder="Ask about BTC, stocks, risk or investing...">
 <button onclick="askAI()">Submit question</button>
 <p id="answer"></p>
 </div>
+</section>
 </main>
-<footer>INVEST AI • Prototype v1 • Educational use only</footer>
+
+<footer>INVEST AI V2 · Educational prototype · No real-money trading</footer>
+
 <script>
-let balance=100000;
-let trades=[];
+const prices={
+ BTC:67450,ETH:3450,"NIFTY 50":24500,
+ RELIANCE:1450,"S&P 500":6000,RIVN:14.50
+};
+let cash=100000;
+let holdings={};
+let history=[];
+
+function money(n){
+ return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
+}
+function save(){
+ try{
+ localStorage.setItem("investV2",JSON.stringify({cash,holdings,history}));
+ }catch(e){}
+}
+function load(){
+ try{
+ const d=JSON.parse(localStorage.getItem("investV2"));
+ if(d){cash=d.cash??100000;holdings=d.holdings??{};history=d.history??[];}
+ }catch(e){}
+}
 function trade(action){
- const amount=Number(document.getElementById('amount').value);
- const asset=document.getElementById('asset').value;
- if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid amount');return}
- if(action==='BUY'&&amount>balance){alert('Insufficient virtual balance');return}
- if(action==='BUY')balance-=amount;else balance+=amount;
- trades.push({asset,action,amount});
- document.getElementById('balance').textContent='₹'+balance.toLocaleString('en-IN');
- document.getElementById('portfolio').innerHTML=trades.map(t=>`<tr><td>${t.asset}</td><td>${t.action}</td><td>₹${t.amount.toLocaleString('en-IN')}</td></tr>`).join('');
- document.getElementById('message').textContent=action+' simulated for '+asset+'. No real order placed.';
+ const asset=document.getElementById("asset").value;
+ const qty=Number(document.getElementById("quantity").value);
+ const price=prices[asset];
+ const value=qty*price;
+ const msg=document.getElementById("message");
+ if(!Number.isFinite(qty)||qty<=0){msg.textContent="Enter a valid quantity.";return;}
+ if(action==="BUY"){
+ if(value>cash){msg.textContent="Not enough virtual cash.";return;}
+ const old=holdings[asset]||{qty:0,cost:0};
+ const total=old.qty+qty;
+ holdings[asset]={qty:total,cost:(old.qty*old.cost+value)/total};
+ cash-=value;
+ }else{
+ const old=holdings[asset];
+ if(!old||old.qty<qty){msg.textContent="You do not own enough units to sell.";return;}
+ old.qty-=qty;
+ cash+=value;
+ if(old.qty<0.00000001)delete holdings[asset];
+ }
+ history.unshift({asset,action,value});
+ history=history.slice(0,30);
+ msg.textContent=action+" simulated: "+qty+" "+asset+". No real order placed.";
+ save();render();
 }
+function render(){
+ document.getElementById("balance").textContent=money(cash);
+ document.getElementById("cash").textContent=money(cash);
+ const names=Object.keys(holdings);
+ document.getElementById("holdingCount").textContent=names.length;
+ let invested=0;
+ document.getElementById("holdings").innerHTML=names.length?
+ names.map(a=>{
+ const h=holdings[a];invested+=h.qty*h.cost;
+ return `<tr><td>${a}</td><td>${h.qty.toFixed(5)}</td><td>${h.cost.toFixed(2)}</td></tr>`;
+ }).join(""):'<tr><td colspan="3">No holdings yet</td></tr>';
+ document.getElementById("invested").textContent=money(invested);
+ document.getElementById("history").innerHTML=history.length?
+ history.map(t=>`<tr><td>${t.asset}</td><td>${t.action}</td><td>${money(t.value)}</td></tr>`).join(""):'<tr><td colspan="3">No transactions yet</td></tr>';
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
 function askAI(){
- let q=document.getElementById('question').value.trim();
- document.getElementById('answer').textContent=q?'AI connection is not set up yet. Your question: '+q:'Please enter a question.';
+ const q=document.getElementById("question").value.trim();
+ document.getElementById("answer").textContent=q?
+ "AI service is not connected yet. Your research question: "+q:
+ "Please enter a question.";
 }
-function toggleLanguage(){
- const h=document.getElementById('welcome');
- h.textContent=h.textContent==='Market Dashboard'?'मार्केट डैशबोर्ड':'Market Dashboard';
+function language(){
+ const h=document.getElementById("welcome");
+ h.textContent=h.textContent==="Investment Dashboard"?"निवेश डैशबोर्ड":"Investment Dashboard";
 }
-const c=document.getElementById('chart');
-const ctx=c.getContext('2d');
+function resetAccount(){
+ if(confirm("Reset all virtual cash, holdings and transactions?")){
+ cash=100000;holdings={};history=[];save();render();
+ }
+}
 function drawChart(){
- c.width=c.clientWidth*devicePixelRatio;
- c.height=210*devicePixelRatio;
+ const c=document.getElementById("chart");
+ const ctx=c.getContext("2d");
+ const w=c.clientWidth||300;
+ c.width=w*devicePixelRatio;c.height=200*devicePixelRatio;
  ctx.scale(devicePixelRatio,devicePixelRatio);
- ctx.strokeStyle='#55d6a0';ctx.lineWidth=2;ctx.beginPath();
- let values=[125,132,128,140,136,151,146,160,155,174,169,185];
- values.forEach((v,i)=>{let x=i*(c.clientWidth/11),y=195-v; i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+ ctx.clearRect(0,0,w,200);
+ const vals=[90,96,93,105,101,115,110,122,119,132,127,140,136,150];
+ ctx.strokeStyle="#55d6a0";ctx.lineWidth=2;ctx.beginPath();
+ vals.forEach((v,i)=>{
+ const x=i*w/(vals.length-1),y=180-(v-85)*1.5;
+ i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+ });
  ctx.stroke();
 }
-drawChart();
-window.addEventListener('resize',drawChart);
+document.getElementById("asset").addEventListener("change",()=>{
+ const a=document.getElementById("asset").value;
+ document.getElementById("tradePrice").textContent="Illustrative price: "+prices[a]+" (not live)";
+});
+load();render();drawChart();
+window.addEventListener("resize",drawChart);
 </script>
 </body>
 </html>
